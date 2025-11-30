@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css">
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.3/dist/jquery.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+<script src="js/anime.min.js"></script>
+<script src="js/ang.js"></script>
+<script src="js/jquery.js"></script>
+<script src="js/oma.js"></script>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="shortcut icon" href="img/icon.jpg"/>
+<title>Elokuvavisa</title>
+</head>
+<!-- Asetetaan sivulle popcorn-tausta -->
+<body ng-app="app" ng-controller="MyCtrl" background="img/tausta.jpg">
+
+<!-- Navi, joka toimii pienenä sekuntikellona ja paluu nappina visan lopussa. -->
+  <nav class="sticky navbar navbar-expand-sm bg-dark navbar-dark">
+    <div class="container-fluid">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#collapsibleNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="collapsibleNavbar">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link">Olet ollut sivulla:</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link numerot"></a>
+          </li> 
+          <li class="nav-item">
+            <a class="nav-link">sekuntia.</a>
+          </li>
+          <li class="nav-item takaisin">
+            <a class="nav-link" href="index.html">Takaisin alkuun</a>
+          </li> 
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+<!-- Pisteet, otsikko, yritykset ja ohjeet -->
+  <div class="row">
+    <div id="otsikko1" class="col-sm-12 col-md-12 col-xl-4 p-3"><h1 class="pisteet"><span id="rightCount">0</span>/6 oikein</h1><p id="leipateksti" ng-class="{ 'lightblue': hover.teksti }" ng-mouseenter="hover.teksti = true" ng-mouseleave="hover.teksti = false">Voit saada uuden vihjeen painamalla "Anna seuraava vihe" -nappia (vihjeitä on yhteensä 3, eikä niiden käyttäminen vaikuta pisteisiisi.)</p></div>
+    <div id="otsikko1" class="col-sm-12 col-md-12 col-xl-4 p-3"><h1 class="otsikko">Elokuvavisa</h1><p id="leipateksti" ng-class="{ 'lightblue': hover.teksti2 }" ng-mouseenter="hover.teksti2 = true" ng-mouseleave="hover.teksti2 = false">Kirjoita elokuvan nimi alapuolella olevaan kenttään ja paina "Anna vastaus"-nappia. HUOM! Varmista, että kirjoitat elokuvien nimet oikein. Kaikkien elokuvien nimet ovat alkuperäiskielellä ja osa myös hyväksyy Suomenkielisen nimen, mikäli sellainen on olemassa.<br>(The:n puuttuminen elokuvan nimen ALUSTA ei haittaa.)</p></div>
+    <div id="otsikko1" class="col-sm-12 col-md-12 col-xl-4 p-3"><h1 class="yritys"><span id="wrongCount">0</span>/3 Yritystä</h1><p id="leipateksti" ng-class="{ 'lightblue': hover.teksti3 }" ng-mouseenter="hover.teksti3 = true" ng-mouseleave="hover.teksti3 = false"> Sinulla on 3 yritystä per elokuva. <br>Painamalla "Seuraava" -nappia siirryt seuraavaan elokuvaan.<br>HUOM! Et voi mennä takaisinpäin tässä visassa, joten käytä kaikki yritykset!</p></div>
+  </div>
+
+  <!-- Visan eri "sivut" jotka laitettu päällekkäin CSS arvojen avulla ja paljastetaan DOM funktioilla. -->
+  <div class="container">
+    <div class="centered-div sha">
+      <img id="img1" src="img/shawshank.jpg">
+      <h1 class="vihje1 vihje">Morgan Freeman, Clancy Brown ja Bob Gunton näyttelevät tässä elokuvassa.</h1><br><br>
+      <h1 class="vihje2 vihje">Elokuva perustuu Stephen Kinging novelliin.</h1><br><br>
+      <h1 class="vihje3 vihje">Elokuvan juoneen liittyy juliste.</h1>
+    </div>
+    <div class="stacked-div dar">
+      <img id="img2" src="img/darkknight.jpg">
+      <h1 class="vihje1 vihje">Tämän elokuvan näyttelijä kuoli ennen, kun hän pystyi vastaanottamaan Oscar palkinnon roolistaan.</h1><br>
+      <h1 class="vihje4 vihje">Elokuvan pääroolin näyttelijällä on sama sukunimi ja synnyinmaa kuuluisan jalkapalloilijan kanssa.</h1><br>
+      <h1 class="vihje5 vihje">Elokuvan ohjasi Cristopher Nolan.</h1>
+    </div>
+    <div class="stacked-div opp">
+      <img id="img3" src="img/oppenheimer.jpg">
+      <h1 class="vihje1 vihje">Elokuvan näyttelijät poistuivat kesken elokuvan ensiesitystä Lontoossa.</h1><br>
+      <h1 class="vihje6 vihje">Elokuva julkaistiin samaan aikaan toisen hitti elokuvan kanssa ja elokuvaparista tuli maailmanlaajuinen meemi.</h1><br>
+      <h1 class="vihje7 vihje">Pääroolissa nähdään Irlantilainen Cillian Murphy.</h1>
+    </div>
+    <div class="stacked-div mat">
+      <img id="img4" src="img/matrix.jpg">
+      <h1 class="vihje1 vihje">Jotkut uskovat tämän scifi elokuvan aiheen olevan meidän oikea todellisuus.</h1><br>
+      <h1 class="vihje8 vihje">Elokuvan yksi tunnetuimmista toimintakohtauksista oli iso inspiraatio ensimmäiselle Max Payne pelille.</h1><br>
+      <h1 class="vihje9 vihje">Punainen ja sininen ovat tärkeät värit kenties elokuvan kuuluisimmassa kohtauksessa.</h1>
+    </div>
+    <div class="stacked-div sil"> 
+      <img id="img5" src="img/silenceofthelambs.jpg">
+      <h1 class="vihje1 vihje">Parhaan näyttelijän Oscar palinto annettiin tämän elokuvan näyttelijälle, vaikka hän oli ruudulla vain noin 16 minuuttia.</h1><br>
+      <h1 class="vihje10 vihje">Myös Tanskalainen Mads Mikkelsen on näytellyt elokuvan tunnetuinta hahmoa TV-sarjassa.</h1><br>
+      <h1 class="vihje11 vihje">Yksi elokuvan tunnetuimmista lainauksista: "I do wish we could chat longer, but... I'm having an old friend for dinner."</h1>
+    </div>
+    <div class="stacked-div shu">
+      <img id="img6" src="img/shutterisland.jpg">
+      <h1 class="vihje1 vihje">Tämä Scorsese:n elokuva on hyvä katsoa kahdesti.</h1><br>
+      <h1 class="vihje12 vihje">Elokuvaa tähdittää Leonardo DiCaprio, Mark Ruffalo ja Ben Kingsley.</h1><br>
+      <h1 class="vihje13 vihje">Elokuvan tapahtumat keskittyvät lähes kokonaan saarelle.</h1>
+    </div>
+    <!-- Loppuun tulos sivu, jossa näkee pisteet ja saa pienen viestin ja kuvan, joka vastaa kuinka hyvin visa meni, -->
+    <div class="stacked-div tulos">
+      <img id="rankImage" class="img7 pop">
+      <h1 class="vihje1 vihje">Sait <span id="rightCount2">0</span>/6 oikein</h1><br>
+      <p><span id="rank"></span></p>
+  </div>
+  </div>
+
+  <!-- Jokaisen elokuvan alle tulee napit, jotka on laitettu päällekkäin CSS:n avulla ja paljastetaan DOM funktioilla. -->
+ <div class="container2">
+  <div class="centered-div2">
+    <div class="col-sm-12 col-md-12 col-xl-4 p-3"><button ng-class="{ 'lightblue': hover.vihjeBtn }" ng-mouseenter="hover.vihjeBtn = true" ng-mouseleave="hover.vihjeBtn = false" class="vihjeBtn">Anna seuraava vihje</button></div>
+    <div id="otsikko1"  class="col-sm-12 col-md-12 col-xl-4 p-3"><input ng-class="{'lightblue bold': hover.vastaus }" ng-mouseenter="hover.vastaus = true" ng-mouseleave="hover.vastaus = false" class="vastaus" type="text" id="answerInput" placeholder="Elokuvan nimi"><button ng-class="{ 'lightblue': hover.nappi }" ng-mouseenter="hover.nappi = true" ng-mouseleave="hover.nappi = false" class="nappi">Anna vastaus</button></div>
+    <div class="col-sm-12 col-md-12 col-xl-4 p-3"><button ng-class="{ 'lightblue': hover.nappi2 }" ng-mouseenter="hover.nappi2 = true" ng-mouseleave="hover.nappi2 = false" id="nextButton" class="nappi2">Seuraava</button></div>
+  </div>
+  <div class="stacked-div3">
+    <div class="col-md-12 col-xl-4 p-3"><button ng-class="{ 'lightblue': hover.vihjeBtn2 }" ng-mouseenter="hover.vihjeBtn2 = true" ng-mouseleave="hover.vihjeBtn2 = false" class="vihjeBtn2">Anna seuraava vihje</button></div>
+    <div id="otsikko1" class="col-md-12 col-xl-4 p-3"><input ng-class="{'lightblue bold': hover.vastaus }" ng-mouseenter="hover.vastaus = true" ng-mouseleave="hover.vastaus = false" class="vastaus2" type="text" id="answerInput2" placeholder="Elokuvan nimi"><button ng-class="{ 'lightblue': hover.nappi3 }" ng-mouseenter="hover.nappi3 = true" ng-mouseleave="hover.nappi3 = false" class="nappi3">Anna vastaus</button></div>
+    <div class="col-md-12 col-xl-4 p-3"><button ng-class="{ 'lightblue': hover.nappi4 }" ng-mouseenter="hover.nappi4 = true" ng-mouseleave="hover.nappi4 = false" class="nappi4">Seuraava</button></div>
+  </div>
+  <div class="stacked-div4">
+    <div class="col-md-12 col-xl-4 p-3"><button ng-class="{ 'lightblue': hover.vihjeBtn3 }" ng-mouseenter="hover.vihjeBtn3 = true" ng-mouseleave="hover.vihjeBtn3 = false" class="vihjeBtn3">Anna seuraava vihje</button></div>
+    <div id="otsikko1" class="col-md-12 col-xl-4 p-3"><input ng-class="{'lightblue bold': hover.vastaus }" ng-mouseenter="hover.vastaus = true" ng-mouseleave="hover.vastaus = false" class="vastaus3" type="text" id="answerInput3" placeholder="Elokuvan nimi"><button ng-class="{ 'lightblue': hover.nappi5 }" ng-mouseenter="hover.nappi5 = true" ng-mouseleave="hover.nappi5 = false" class="nappi5">Anna vastaus</button></div>
+    <div class="col-md-12 col-xl-4 p-3"><button ng-class="{ 'lightblue': hover.nappi6 }" ng-mouseenter="hover.nappi6 = true" ng-mouseleave="hover.nappi6 = false" class="nappi6">Seuraava</button></div>
+  </div>
+  <div class="stacked-div5">
+    <div class="col-md-12 col-xl-4 p-3"><button ng-class="{ 'lightblue': hover.vihjeBtn4 }" ng-mouseenter="hover.vihjeBtn4 = true" ng-mouseleave="hover.vihjeBtn4 = false" class="vihjeBtn4">Anna seuraava vihje</button></div>
+    <div id="otsikko1" class="col-md-12 col-xl-4 p-3"><input ng-class="{'lightblue bold': hover.vastaus }" ng-mouseenter="hover.vastaus = true" ng-mouseleave="hover.vastaus = false" class="vastaus4" type="text" id="answerInput4" placeholder="Elokuvan nimi"><button ng-class="{ 'lightblue': hover.nappi7 }" ng-mouseenter="hover.nappi7 = true" ng-mouseleave="hover.nappi7 = false" class="nappi7">Anna vastaus</button></div>
+    <div class="col-md-12 col-xl-4 p-3"><button ng-class="{ 'lightblue': hover.nappi8 }" ng-mouseenter="hover.nappi8 = true" ng-mouseleave="hover.nappi8 = false" class="nappi8">Seuraava</button></div>
+  </div>
+  <div class="stacked-div6">
+    <div class="col-md-12 col-xl-4 p-3"><button ng-class="{ 'lightblue': hover.vihjeBtn5 }" ng-mouseenter="hover.vihjeBtn5 = true" ng-mouseleave="hover.vihjeBtn5 = false" class="vihjeBtn5">Anna seuraava vihje</button></div>
+    <div id="otsikko1" class="col-md-12 col-xl-4 p-3"><input ng-class="{'lightblue bold': hover.vastaus }" ng-mouseenter="hover.vastaus = true" ng-mouseleave="hover.vastaus = false" class="vastaus5" type="text" id="answerInput5" placeholder="Elokuvan nimi"><button ng-class="{ 'lightblue': hover.nappi9 }" ng-mouseenter="hover.nappi9 = true" ng-mouseleave="hover.nappi9 = false" class="nappi9">Anna vastaus</button></div>
+    <div class="col-md-12 col-xl-4 p-3"><button ng-class="{ 'lightblue': hover.nappi10 }" ng-mouseenter="hover.nappi10 = true" ng-mouseleave="hover.nappi10 = false" class="nappi10">Seuraava</button></div>
+  </div>
+  <div class="stacked-div7">
+    <div class="col-md-12 col-xl-4 p-3"><button ng-class="{ 'lightblue': hover.vihjeBtn6 }" ng-mouseenter="hover.vihjeBtn6 = true" ng-mouseleave="hover.vihjeBtn6 = false" class="vihjeBtn6">Anna seuraava vihje</button></div>
+    <div id="otsikko1" class="col-md-12 col-xl-4 p-3"><input ng-class="{'lightblue bold': hover.vastaus }" ng-mouseenter="hover.vastaus = true" ng-mouseleave="hover.vastaus = false" class="vastaus6" type="text" id="answerInput6" placeholder="Elokuvan nimi"><button ng-class="{ 'lightblue': hover.nappi11 }" ng-mouseenter="hover.nappi11 = true" ng-mouseleave="hover.nappi11 = false" class="nappi11">Anna vastaus</button></div>
+    <div class="col-md-12 col-xl-4 p-3"><button ng-class="{ 'lightblue': hover.nappi12 }" ng-mouseenter="hover.nappi12 = true" ng-mouseleave="hover.nappi12 = false" class="nappi12">Tulos</button></div>
+  </div>
+</div>
+
+<!-- Rivi lähteitä varten -->
+<div class="row">
+  <div class="col-sm-12 col-md-12 col-xl-4 p-3"></div>
+  <div id="otsikko1" class="col-sm-12 col-md-12 col-xl-4 p-3"><p>Lähteet: <a href="https://www.imdb.com/">IMDb</a> </p></div>
+  <div class="col-sm-12 col-md-12 col-xl-4 p-3"></div>
+</div>
+
+<!-- Sivun alas footeriin oma nimi ja vuosi -->
+<div class="footer bg-dark">
+  <p><br>© 2024: Teemu Keränen<br></p>
+</div>
+
+<!-- Anime.js:n kansa oli ongelmia, niin se piti linkittää tänne, että alkoi toimimaan. -->
+<script src="js/anime.js"></script>
+</body>
+</html>

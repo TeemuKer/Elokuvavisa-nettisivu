@@ -1,0 +1,224 @@
+/* Sama CSS arvo kaikille elokuvien kuville. */
+#img1,
+#img2,
+#img3,
+#img4,
+#img5,
+#img6 {
+  max-width: 25%;
+  height: auto;
+  float: right;
+  opacity: 0;
+  transition: opacity 1s ease;
+  border-radius: 10%;
+  background-color: white;
+  padding: 1%;
+}
+
+/* Omat CSS arvot lopussa näkyvälle kuvalle, joka esittää kuinka hyvin visa meni. */
+.img7 {
+  max-width: 25%;
+  height: auto;
+  float: right;
+}
+
+
+#otsikko1 {
+  color: black;
+  text-align: center;
+}
+
+#leipateksti
+{
+  font-weight: bold;
+  font-size: large;
+}
+
+
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+/* Asetellaan CSS:n avulla ruutu, mihin tulee vihjeet ja lopuksi elokuvan juliste. */
+.container {
+  height: 60%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.centered-div {
+  background-color: lightblue;
+  padding: 20px;
+  margin-bottom: 20px;
+  max-height: 800px;
+}
+
+.stacked-div {
+  background-color: lightblue;
+  padding: 20px;
+  display: none;
+  max-height: 800px;
+}
+
+.stacked-div:first-child {
+  display: block;
+}
+
+/* Asetetaanm CSS:n avulla vihje, vastaus ja seuraava panikkeet ja vastuaskenttä oikeaan kohtaa. */
+.container2 {
+  height: 30%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: -40px;
+}
+
+.centered-div2 {
+  padding: 20px;
+}
+
+.stacked-div2 {
+  padding: 20px;
+  display: none;
+}
+
+.stacked-div2:first-child {
+  display: block;
+}
+
+.stacked-div3 {
+  padding: 20px;
+  display: none;
+}
+
+.stacked-div3:first-child {
+  display: block;
+}
+
+.stacked-div4 {
+  padding: 20px;
+  display: none;
+}
+
+.stacked-div4:first-child {
+  display: block;
+}
+
+.stacked-div5 {
+  padding: 20px;
+  display: none;
+}
+
+.stacked-div5:first-child {
+  display: block;
+}
+
+.stacked-div6 {
+  padding: 20px;
+  display: none;
+}
+
+.stacked-div6:first-child {
+  display: block;
+}
+
+.stacked-div7 {
+  padding: 20px;
+  display: none;
+}
+
+.stacked-div7:first-child {
+  display: block;
+}
+
+
+.vihjeBtn,
+.vihjeBtn2,
+.vihjeBtn3,
+.vihjeBtn4,
+.vihjeBtn5,
+.vihjeBtn6 {
+  position: absolute;
+  left: -700px;
+  bottom: 150px;
+}
+
+.vastaus,
+.vastaus2,
+.vastaus3,
+.vastaus4,
+.vastaus5,
+.vastaus6
+{
+  width: 400px;
+  height: 40px;
+  margin-bottom: 200px;
+}
+
+.nappi,
+.nappi3,
+.nappi5,
+.nappi7,
+.nappi9,
+.nappi11 {
+  position: absolute;
+  top: 15px;
+  right: -400px;
+  height: 40px;
+}
+
+.nappi2,
+.nappi4,
+.nappi6,
+.nappi8,
+.nappi10,
+.nappi12
+{
+  position: absolute;
+  bottom: 430px;
+  right: -800px;
+}
+
+/* Pari CSS arvoa, jota käytetään Angular koodissa */
+.lightblue {
+  background-color: lightblue;
+}
+
+.bold {
+  font-weight: bold;
+}
+
+/* Asetetaan vihjeet näkymättömiksi */
+.vihje
+{
+  opacity: 0;
+}
+
+/* Sivun pohjaan simppeli footer */
+.footer {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 30px;
+  color: white;
+  text-align: center;
+  font-size: xx-small;
+}
+
+/* Asetellaan Navi ja näkymätön paluu alkuun nappi, joka koodilla paljastetaan visan lopussa. */
+.navbar-nav {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+}
+
+.navbar-nav .nav-item:last-child {
+  margin-left: auto;
+  margin-right: 10px;
+  opacity: 0;
+}
